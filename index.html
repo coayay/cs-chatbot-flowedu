@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수학의아침 | MORNING of MATH</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #222;
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ====== 상단 네비게이션 ====== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+      z-index: 100;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .logo .heart {
+      color: #ff4d6d;
+      margin-right: 8px;
+      font-size: 24px;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-menu li {
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-menu li:hover {
+      color: #ff4d6d;
+    }
+
+    .dropdown-arrow {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 10px;
+    }
+
+    /* ====== 메인 히어로 섹션 ====== */
+    .hero {
+      margin-top: 80px;
+      height: calc(100vh - 80px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 배경 이미지 슬라이드 */
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide-1 {
+      background-image: url('https://lh3.googleusercontent.com/nNlJzpB2PHit2CGDncJZlEBgy7cVdeiM5ZRSAbnXaDZKlEOZq1dHy1_wams5fT1QLNkfpL8SJK5ggo6TnZ-iPsAUtB0zcl1kHFBtKWVdKx8SZznRCZKR3Q=w1920-h870-n');
+    }
+
+    .slide-2 {
+      background-image: url('https://lh3.googleusercontent.com/4EAL99qZ1qeuEEdrfhPBhYOAKRy1Qb7v0aZPuHYKzsrdLTh2TVqVUkhNK2zvUCSw8BeCLqANSUYXv2upScIkEaQmV7JJw_v8ZDT4eXqz6PsgOal5lRdt=w1920-h870-n');
+    }
+
+    .slide-3 {
+      background-image: url('https://lh3.googleusercontent.com/bj4JVHKJLpvz6czJPz5FgJk3WIqf5UeKvYLdH7VzhywYFfUNEI2MaHKUpCeB4OmzNpRkVkkX2tTnSeBRWELEVSEv2U2m6SevvcKXYivWKiBtsMV_iiT7x4Y=w1920-h870-n');
+    }
+
+    /* 중앙 캠퍼스 리스트 (이미지 위에 오버레이) */
+    .hero-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.0);
+      padding: 40px 60px;
+      min-width: 320px;
+    }
+
+    .campus-list {
+      list-style: none;
+    }
+
+    .campus-list li {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #222;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.8);
+    }
+
+    .campus-list li:hover {
+      transform: translateX(8px);
+    }
+
+    .campus-list .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 18px;
+    }
+
+    .campus-list .dot-bundang { background: #ffd43b; }
+    .campus-list .dot-suji { background: #51cf66; }
+    .campus-list .dot-gwanggyo { background: #f783ac; }
+    .campus-list .dot-yeongtong { background: #9775fa; }
+
+    .campus-list .campus-small {
+      font-size: 16px;
+      font-weight: 400;
+      color: #495057;
+      margin-left: 10px;
+    }
+
+    .brand-footer {
+      position: absolute;
+      bottom: 40px;
+      left: 60px;
+      font-size: 13px;
+      color: #222;
+      letter-spacing: 2px;
+      font-weight: 500;
+      z-index: 10;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.8);
+    }
+
+    /* 하단 캐러셀 점 */
+    .carousel-dots {
+      position: absolute;
+      bottom: 30px;
+      right: 50px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .carousel-dots .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(206, 212, 218, 0.7);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .carousel-dots .dot.active {
+      background: #495057;
+    }
+
+    /* ====== Dify 챗봇 삽입 자리 ====== */
+    /* 아래에 Dify에서 받은 임베드 코드를 붙여넣으세요 */
+
+    /* 반응형 */
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-menu { display: none; }
+      .hero-overlay { padding: 30px 40px; }
+      .campus-list li { font-size: 22px; }
+      .brand-footer { left: 30px; bottom: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <nav class="nav">
+    <div class="logo">
+      <span class="heart">♥</span>
+      수학의아침
+    </div>
+    <ul class="nav-menu">
+      <li>WHO WE ARE</li>
+      <li>GROWTH STORY <span class="dropdown-arrow">▼</span></li>
+      <li>CAMPUS <span class="dropdown-arrow">▼</span></li>
+      <li>FACILITIES</li>
+      <li>NOTICE <span class="dropdown-arrow">▼</span></li>
+      <li>셔틀버스 안내 <span class="dropdown-arrow">▼</span></li>
+      <li>CONTACT <span class="dropdown-arrow">▼</span></li>
+      <li>SAFETY PROGRAM</li>
+    </ul>
+  </nav>
+
+  <!-- 히어로 섹션 -->
+  <section class="hero">
+
+    <!-- 배경 슬라이드 -->
+    <div class="slide slide-1 active"></div>
+    <div class="slide slide-2"></div>
+    <div class="slide slide-3"></div>
+
+    <!-- 캐러셀 점 -->
+    <div class="carousel-dots">
+      <span class="dot active" data-slide="0"></span>
+      <span class="dot" data-slide="1"></span>
+      <span class="dot" data-slide="2"></span>
+    </div>
+
+  </section>
+
+  <!-- ====================================== -->
+  <!-- Dify 챗봇 임베드 코드 (Chat Bubble) -->
+  <!-- ====================================== -->
+  <script>
+    window.difyChatbotConfig = {
+      token: 'yUJcNYPgrja6nVzZ',
+      inputs: {},
+      systemVariables: {},
+      userVariables: {},
+    }
+  </script>
+  <script
+    src="https://udify.app/embed.min.js"
+    id="yUJcNYPgrja6nVzZ"
+    defer>
+  </script>
+  <style>
+    #dify-chatbot-bubble-button {
+      background-color: #1C64F2 !important;
+    }
+    #dify-chatbot-bubble-window {
+      width: 24rem !important;
+      height: 40rem !important;
+    }
+  </style>
+
+  <script>
+    // 슬라이드 자동 전환
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.carousel-dots .dot');
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      current = index;
+    }
+
+    // 4초마다 자동 전환
+    setInterval(() => {
+      const next = (current + 1) % slides.length;
+      showSlide(next);
+    }, 4000);
+
+    // 점 클릭으로 이동
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => showSlide(i));
+    });
+  </script>
+
+</body>
+</html>
